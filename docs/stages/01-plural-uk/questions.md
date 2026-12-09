@@ -30,7 +30,7 @@ Options: approve | change: <what> | stop
 
 Answer: approve
 
-## Q3 · open
+## Q3 · closed
 
 Gate: step breakdown · Step 3
 
@@ -39,6 +39,25 @@ Question: Approve the breakdown of step 3 into two sub-steps (3.1: `src/plural.t
 Evidence: `docs/stages/01-plural-uk/progress.md` (Step 3 breakdown); step 2 done in `d531384`, reviewer pass; plan Gates level L1.
 
 Kitchen suggests: approve. One test file per commit keeps each cook context small; the control check targets `pluralUk`, so it sits with 3.1, and the 5-run stability check needs the full suite, so it sits with 3.2 as the last sub-step.
+
+Options: approve | change: <what> | stop
+
+Answer: approve
+
+## Q4 · open
+
+Gate: tests review · Step 3
+
+Question: Approve the step 3 tests (`src/plural.test.ts`, `src/format.test.ts`) and continue to the end of the plan (decision draft, push, PR)?
+
+Evidence:
+
+- `d6ba20b` test(plural): `src/plural.test.ts` (+71), `src/index.test.ts` deleted. 277 tests: 20 hand-written cases (0, 1, 2, 4, 5, 11, 12, 13, 14, 21, 22, 25, 101, 111, 112, 113, 114, 1.5, -1, -21); 254 oracle cases vs `Intl.PluralRules("uk")` (integers 0..250, 0.5, 1.5, 2.25); 3 `RangeError` cases. Reviewer: pass.
+- Control check (uncommitted, 3.1): few-rule `(mod100 < 12 || mod100 > 14)` → `true` made 15 tests fail (explicit 12, 13, 14, 112, 113, 114; oracle 12–14, 112–114, 212–214); `git restore src/plural.ts`, tree clean.
+- `23e353b` test(format): `src/format.test.ts` (+58). `5` → `"5 кроків"`; `1.5` → `"1,5 кроку"`; `1.004` → `"1 кроку"`; separator char code 32; `12345` equals `Intl.NumberFormat("uk-UA", { maximumFractionDigits: 2 })` output + `" кроків"`; 1/2/21/11 plain forms; `RangeError` for `NaN`, `±Infinity`. Reviewer: pass.
+- Full suite: 2 files, 289 tests; 5/5 consecutive runs passed (cook), reviewer independently reran 5/5.
+
+Kitchen suggests: approve. Every "Done when" item of step 3 is covered, expectations are literals or independent `Intl` oracles, and the control check proves the 11–14 rule is guarded. Optional follow-up (non-blocking): use a 7-digit number such as 1234567 in the grouping test.
 
 Options: approve | change: <what> | stop
 
