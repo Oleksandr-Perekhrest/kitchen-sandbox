@@ -25,9 +25,9 @@ describe("formatDuration", () => {
         expect(formatDuration(3601, { largest: 2 })).toBe("1 година 1 секунда");
     });
 
-    it("groups large hour counts using the uk-UA number format", () => {
+    it("groups large day counts using the uk-UA number format", () => {
         const grouped = new Intl.NumberFormat("uk-UA").format(10000);
-        expect(formatDuration(36000000)).toBe(`${grouped} годин`);
+        expect(formatDuration(864000000)).toBe(`${grouped} днів`);
     });
 
     it.each([-1, Number.NaN, Number.POSITIVE_INFINITY])(
@@ -37,7 +37,7 @@ describe("formatDuration", () => {
         },
     );
 
-    it.each([0, 4, 1.5])("throws RangeError for largest %s", (largest) => {
+    it.each([0, 5, 1.5])("throws RangeError for largest %s", (largest) => {
         expect(() => formatDuration(10, { largest })).toThrow(RangeError);
     });
 });
