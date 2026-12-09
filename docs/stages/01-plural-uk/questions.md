@@ -44,7 +44,7 @@ Options: approve | change: <what> | stop
 
 Answer: approve
 
-## Q4 · open
+## Q4 · closed
 
 Gate: tests review · Step 3
 
@@ -61,4 +61,4 @@ Kitchen suggests: approve. Every "Done when" item of step 3 is covered, expectat
 
 Options: approve | change: <what> | stop
 
-Answer:
+Answer: change: add a 7-digit grouping case 1234567 to src/format.test.ts
