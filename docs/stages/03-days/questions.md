@@ -28,4 +28,4 @@ Kitchen suggests: merge.
 
 Options: approve | change: <what> | stop
 
-Answer:
+Answer: approve: merged
