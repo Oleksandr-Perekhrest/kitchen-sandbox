@@ -1,6 +1,13 @@
 import { formatCount } from "./format.js";
 import type { PluralForms } from "./plural.js";
 
+const DAYS_FORMS: PluralForms = {
+    one: "день",
+    few: "дні",
+    many: "днів",
+    other: "дня",
+};
+
 const HOURS_FORMS: PluralForms = {
     one: "година",
     few: "години",
@@ -34,9 +41,9 @@ export function formatDuration(
         );
     }
     const largest = options?.largest ?? DEFAULT_LARGEST;
-    if (!Number.isInteger(largest) || largest < 1 || largest > 3) {
+    if (!Number.isInteger(largest) || largest < 1 || largest > 4) {
         throw new RangeError(
-            `largest must be an integer from 1 to 3, got ${String(largest)}`,
+            `largest must be an integer from 1 to 4, got ${String(largest)}`,
         );
     }
 
@@ -45,11 +52,13 @@ export function formatDuration(
         return formatCount(0, SECONDS_FORMS);
     }
 
-    const hours = Math.floor(total / 3600);
+    const days = Math.floor(total / 86400);
+    const hours = Math.floor((total % 86400) / 3600);
     const minutes = Math.floor((total % 3600) / 60);
     const secs = total % 60;
 
     const parts: [number, PluralForms][] = [
+        [days, DAYS_FORMS],
         [hours, HOURS_FORMS],
         [minutes, MINUTES_FORMS],
         [secs, SECONDS_FORMS],
