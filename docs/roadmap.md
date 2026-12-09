@@ -10,4 +10,4 @@ Statuses: `planned` (no plan yet) · `ready` (plan committed) · `next` · `in p
 | ------------ | ---------------------------------------------- | ------ |
 | 01-plural-uk | `pluralUk` and `formatCount`                   | done   |
 | 02-duration  | `formatDuration` in hours, minutes and seconds | done   |
-| 03-days      | Days in `formatDuration`                       | ready  |
+| 03-days      | Days in `formatDuration`                       | in progress |
