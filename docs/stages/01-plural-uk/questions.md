@@ -62,3 +62,17 @@ Kitchen suggests: approve. Every "Done when" item of step 3 is covered, expectat
 Options: approve | change: <what> | stop
 
 Answer: change: add a 7-digit grouping case 1234567 to src/format.test.ts
+
+## Q5 · open
+
+Gate: merge · Stage end
+
+Question: Merge PR #1 (`feat/01-plural-uk` → `main`)? The kitchen never merges, so this is your call.
+
+Evidence: https://github.com/Oleksandr-Perekhrest/kitchen-sandbox/pull/1; commits `c0134fa`, `d531384`, `d6ba20b`, `23e353b`, `dc027ce`, `69cfb09` (decision draft); every sub-step passed review on attempt 1; 290 tests; Checks pass; `docs/stages/01-plural-uk/decision-draft.md`.
+
+Kitchen suggests: approve and merge yourself after reading the decision draft. The open items in the PR are non-blocking.
+
+Options: approve | change: <what> | stop
+
+Answer: approve

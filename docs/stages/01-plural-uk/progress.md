@@ -40,4 +40,4 @@ Notes: reviewer suggestions (non-blocking): grouping test uses 12345; a 7-digit 
 
 ## Next
 
-All steps are done (3.3 `dc027ce` added per Q4). `decision-draft.md` is written. Next: push `feat/01-plural-uk`, open the PR, raise the "merge" gate.
+All steps are done (3.3 `dc027ce` added per Q4). `decision-draft.md` committed (`69cfb09`), branch pushed, PR https://github.com/Oleksandr-Perekhrest/kitchen-sandbox/pull/1 opened. Gate "merge" raised as Q5; the human merges. Stage complete.
