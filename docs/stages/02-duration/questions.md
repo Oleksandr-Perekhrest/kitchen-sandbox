@@ -2,7 +2,7 @@
 
 The chef appends; the human answers under `Answer:`; the next `/kitchen:run` applies the answer and closes the question.
 
-## Q1 · open
+## Q1 · closed
 
 Gate: merge · Step 2
 
@@ -14,4 +14,4 @@ Kitchen suggests: approve (merge the PR)
 
 Options: approve | change: <what> | stop
 
-Answer:
+Answer: approve: merged
