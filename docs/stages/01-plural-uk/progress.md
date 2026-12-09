@@ -16,12 +16,21 @@ Notes: `pluralUk` checks `Number.isFinite` first (throws `RangeError`), then `Ma
 
 ## Step 2: `formatCount`
 
-Status: in-progress
+Status: done
 
-Breakdown (awaiting approval, Q2):
+Breakdown (approved 2026-12-09, Q2):
 
-- 2.1 Create `src/format.ts` exporting `formatCount(count: number, forms: PluralForms): string`: call `pluralUk(count, forms)` on the original `count` first (so invalid input throws the same `RangeError` and the form is chosen for the unrounded number), render the number with `new Intl.NumberFormat("uk-UA", { maximumFractionDigits: 2 }).format(count)` without altering its grouping, join with a regular space U+0020; re-export `formatCount` from `src/index.ts` · files: `src/format.ts` (new), `src/index.ts` · check: plan Checks command passes; reviewer confirms form computed from the original number, U+0020 separator, no post-processing of the formatted number — pending
+- 2.1 Create `src/format.ts` exporting `formatCount(count: number, forms: PluralForms): string`: call `pluralUk(count, forms)` on the original `count` first (so invalid input throws the same `RangeError` and the form is chosen for the unrounded number), render the number with `new Intl.NumberFormat("uk-UA", { maximumFractionDigits: 2 }).format(count)` without altering its grouping, join with a regular space U+0020; re-export `formatCount` from `src/index.ts` · files: `src/format.ts` (new), `src/index.ts` · check: plan Checks command passes; reviewer confirms form computed from the original number, U+0020 separator, no post-processing of the formatted number — done `d531384` · review: pass (attempt 1/2)
+
+Notes: the cook's first Checks run failed `format:check` only on chef-owned `questions.md` (trailing blank line left after the human's answer); the chef removed it and the full Checks passed. Reviewer asks step 3 to cover: 1.004 keeps `other`, U+0020 separator, large-number grouping compared against `Intl.NumberFormat` output (not a hardcoded space), `RangeError` for invalid input, plain one/few/many cases.
 
 ## Step 3: Tests for steps 1–2
 
-Status: pending
+Status: in-progress
+
+Breakdown (awaiting approval, Q3):
+
+- 3.1 Create `src/plural.test.ts` and delete `src/index.test.ts`. Tests with forms `{ one: "крок", few: "кроки", many: "кроків", other: "кроку" }`: explicit expected forms for 0, 1, 2, 4, 5, 11, 12, 14, 21, 22, 25, 101, 111, 112, 1.5, -1, -21 (plus 13, 113, 114 per step 1 reviewer note); oracle agreement with `new Intl.PluralRules("uk").select(n)` for every integer 0..250 and 0.5, 1.5, 2.25 (`Intl.PluralRules` allowed in tests only); `RangeError` for `NaN`, `Infinity`, `-Infinity`. Control check (uncommitted): break the 11–14 rule in `src/plural.ts`, confirm at least one test fails, `git restore src/plural.ts`, report the failing test names · files: `src/plural.test.ts` (new), `src/index.test.ts` (delete) · check: plan Checks pass; control check output in the cook report — pending
+- 3.2 Create `src/format.test.ts`: `formatCount(5, forms)` is `"5 кроків"`, `formatCount(1.5, forms)` is `"1,5 кроку"`, `formatCount(1.004, forms)` ends with the `other` form; separator is U+0020; a large number's rendering equals `new Intl.NumberFormat("uk-UA", { maximumFractionDigits: 2 }).format(n)` (no hardcoded grouping char); `RangeError` for `NaN`, `Infinity`, `-Infinity`. Then run the full suite 5 times in a row and report each result · files: `src/format.test.ts` (new) · check: plan Checks pass; 5 consecutive `pnpm test` passes in the cook report — pending
+
+Gate after step: "tests review" (L1).
