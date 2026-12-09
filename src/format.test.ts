@@ -28,11 +28,11 @@ describe("formatCount", () => {
         expect(result.charCodeAt(index - 1)).toBe(32);
     });
 
-    it("groups large numbers the way Intl does", () => {
+    it.each([12345, 1234567])("groups %s the way Intl does", (count) => {
         const grouped = new Intl.NumberFormat("uk-UA", {
             maximumFractionDigits: 2,
-        }).format(12345);
-        expect(formatCount(12345, forms)).toBe(grouped + " " + "кроків");
+        }).format(count);
+        expect(formatCount(count, forms)).toBe(grouped + " " + "кроків");
     });
 
     describe("plain forms", () => {
