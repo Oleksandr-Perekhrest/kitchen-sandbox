@@ -30,6 +30,29 @@ describe("formatDuration", () => {
         expect(formatDuration(864000000)).toBe(`${grouped} днів`);
     });
 
+    it.each([
+        [86400, "1 день"],
+        [90000, "1 день 1 година"],
+        [90061, "1 день 1 година 1 хвилина"],
+        [172800, "2 дні"],
+        [432000, "5 днів"],
+        [950400, "11 днів"],
+        [1814400, "21 день"],
+        [86399, "23 години 59 хвилин 59 секунд"],
+        [36000000, "416 днів 16 годин"],
+        [86401, "1 день 1 секунда"],
+        [86399.6, "1 день"],
+    ])("formats %s seconds with days as %s", (seconds, expected) => {
+        expect(formatDuration(seconds)).toBe(expected);
+    });
+
+    it("limits the number of parts with largest in days", () => {
+        expect(formatDuration(90061, { largest: 4 })).toBe(
+            "1 день 1 година 1 хвилина 1 секунда",
+        );
+        expect(formatDuration(129600, { largest: 1 })).toBe("1 день");
+    });
+
     it.each([-1, Number.NaN, Number.POSITIVE_INFINITY])(
         "throws RangeError for seconds %s",
         (seconds) => {
