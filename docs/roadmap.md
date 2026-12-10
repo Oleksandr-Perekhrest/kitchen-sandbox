@@ -12,8 +12,8 @@ Statuses: `planned` (no plan yet) · `ready` (plan committed) · `next` · `in p
 | 02-duration | `formatDuration` in hours, minutes and seconds | done |
 | 03-days | Days in `formatDuration` | done |
 | 04-relative-time | `formatRelative`: "5 хвилин тому", "через 2 дні" | done |
-| 05-parse-duration | `parseDuration`: Ukrainian duration text to seconds | in progress |
-| 06-money | `formatMoney`: hryvnias and kopecks, first L3 run | planned |
+| 05-parse-duration | `parseDuration`: Ukrainian duration text to seconds | done |
+| 06-money | `formatMoney`: hryvnias and kopecks, first L3 run | in progress |
 | 07-final | Audit, README checked against the code | planned |
 
 ## Stages
@@ -51,24 +51,16 @@ Depends on: 03-days (`formatDuration` with days, its forms)
 
 ### 06-money
 
-Result: `formatMoney` renders an amount of hryvnias with kopecks in Ukrainian, built at L3.
+Result: `formatMoney(kopecks)` renders a whole number of kopecks as Ukrainian words ("1 234 гривні 50 копійок"), built at L3.
 
 Tasks:
 
-- forms for гривня and копійка
-- rounding to kopecks and negative amounts
-- tests with exact outputs
+- `src/money.ts` with forms for гривня and копійка, zero parts skipped, the sign handled apart from the forms
+- tests with exact outputs, exact error messages and a sweep over a range of values
 
-Questions:
+Questions: settled, see Answers.
 
-- Input: hryvnias as a decimal number or integer kopecks (avoids float errors)?
-- Output style: "1 234,50 грн", "1 234 гривні 50 копійок", or both through an option?
-- Zero kopecks: "5 гривень" or "5 гривень 00 копійок"?
-- Negative amounts: allowed, and how they read?
-- Other currencies: out of scope?
-- What the plan must fix so that L3 can finish without a human stop
-
-Answers:
+Answers: input is integer kopecks, `formatMoney(kopecks: number): string`, anything that is not a safe integer throws `RangeError` · words only through `formatCount`, no short "1 234,50 грн" style (`Intl` already gives it) · a zero part is skipped ("5 гривень", "50 копійок"), `0` is "0 гривень" · negative amounts get one "-" (U+002D) in front, only when `kopecks < 0`; `-0` is "0 гривень" · the sign is separate: forms and numbers come from the absolute value ("-1 гривня 1 копійка" for -101) · other currencies out of scope · L3, one stage, no split. See `docs/stages/06-money/plan.md`.
 
 Depends on: 01-plural-uk (`pluralUk`, `formatCount`)
 
@@ -81,6 +73,7 @@ Tasks:
 - `pnpm audit` and fixes or recorded exceptions
 - dead code and unused exports check
 - README: install, check command, every public function with an example
+- a `parseDuration` test that pins which error wins when a text is both too large and has a later unreadable part (open item from 05-parse-duration)
 
 Questions:
 
