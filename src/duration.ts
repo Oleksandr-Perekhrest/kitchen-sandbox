@@ -1,28 +1,28 @@
 import { formatCount } from "./format.js";
 import type { PluralForms } from "./plural.js";
 
-const DAYS_FORMS: PluralForms = {
+export const DAYS_FORMS: PluralForms = {
     one: "день",
     few: "дні",
     many: "днів",
     other: "дня",
 };
 
-const HOURS_FORMS: PluralForms = {
+export const HOURS_FORMS: PluralForms = {
     one: "година",
     few: "години",
     many: "годин",
     other: "години",
 };
 
-const MINUTES_FORMS: PluralForms = {
+export const MINUTES_FORMS: PluralForms = {
     one: "хвилина",
     few: "хвилини",
     many: "хвилин",
     other: "хвилини",
 };
 
-const SECONDS_FORMS: PluralForms = {
+export const SECONDS_FORMS: PluralForms = {
     one: "секунда",
     few: "секунди",
     many: "секунд",
