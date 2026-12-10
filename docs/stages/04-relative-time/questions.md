@@ -14,4 +14,4 @@ Kitchen suggests: approve (merge the PR)
 
 Options: approve | change: <what> | stop
 
-Answer:
+Answer: approve: merged
