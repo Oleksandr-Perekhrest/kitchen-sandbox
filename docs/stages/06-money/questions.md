@@ -16,7 +16,7 @@ Options: approve (the human formats the plan as suggested) | change: <what> | st
 
 Answer: approve
 
-## Q2 · open
+## Q2 · closed
 
 Gate: merge · Step 2
 
@@ -28,4 +28,4 @@ Kitchen suggests: approve (merge the PR)
 
 Options: approve | change: <what> | stop
 
-Answer:
+Answer: approve: merge

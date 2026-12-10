@@ -13,7 +13,7 @@ Statuses: `planned` (no plan yet) · `ready` (plan committed) · `next` · `in p
 | 03-days | Days in `formatDuration` | done |
 | 04-relative-time | `formatRelative`: "5 хвилин тому", "через 2 дні" | done |
 | 05-parse-duration | `parseDuration`: Ukrainian duration text to seconds | done |
-| 06-money | `formatMoney`: hryvnias and kopecks, first L3 run | in progress |
+| 06-money | `formatMoney`: hryvnias and kopecks, first L3 run | done |
 | 07-final | Audit, README checked against the code | planned |
 
 ## Stages
