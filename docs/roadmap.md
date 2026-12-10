@@ -11,8 +11,8 @@ Statuses: `planned` (no plan yet) · `ready` (plan committed) · `next` · `in p
 | 01-plural-uk | `pluralUk` and `formatCount` | done |
 | 02-duration | `formatDuration` in hours, minutes and seconds | done |
 | 03-days | Days in `formatDuration` | done |
-| 04-relative-time | `formatRelative`: "5 хвилин тому", "через 2 дні" | in progress |
-| 05-parse-duration | `parseDuration`: Ukrainian duration text to seconds | planned |
+| 04-relative-time | `formatRelative`: "5 хвилин тому", "через 2 дні" | done |
+| 05-parse-duration | `parseDuration`: Ukrainian duration text to seconds | in progress |
 | 06-money | `formatMoney`: hryvnias and kopecks, first L3 run | planned |
 | 07-final | Audit, README checked against the code | planned |
 
@@ -35,24 +35,17 @@ Depends on: 01-plural-uk (`pluralUk`, `formatCount`)
 
 ### 05-parse-duration
 
-Result: `parseDuration(text)` turns Ukrainian duration text into seconds; `parseDuration(formatDuration(s))` returns `Math.round(s)`.
+Result: `parseDuration(text)` turns Ukrainian duration text into whole seconds; `parseDuration(formatDuration(s, { largest: 4 }))` returns `Math.round(s)` (the default `largest: 3` drops parts, so it does not round-trip).
 
 Tasks:
 
-- parser for "1 день 2 години 5 секунд" in every plural form, including grouped numbers ("10 000 днів")
-- errors for unknown units, repeated units, empty text
-- round-trip tests against `formatDuration`
+- parser for "1 день 2 години 5 секунд" in every nominative form, including grouped numbers ("10 000 днів" with U+0020, U+00A0 or U+202F)
+- `RangeError` with exact messages naming the text and the first unreadable part
+- round-trip tests against `formatDuration` over a range of values
 
-Questions:
+Questions: settled, see Answers.
 
-- Accept fractions ("1,5 години") or integers only?
-- Accept short units ("год", "хв", "с") and case or whitespace differences?
-- Must units go from largest to smallest, or any order?
-- Error type: `RangeError` like the rest, or `SyntaxError`?
-- Return `number` or throw: is there a non-throwing variant?
-- Does the size of the parser justify a split into 05a (parser) and 05b (round-trip and edge cases)?
-
-Answers:
+Answers: integers only, no fractions · full unit words only, no "год" / "хв" / "с" · case-insensitive, any whitespace between tokens, no "і" / "та" / commas · units strictly from largest to smallest (covers repeats) · form agreement not checked, overflow ("90 хвилин") and zero in any part accepted · accusative "хвилину" / "годину" / "секунду" rejected as unknown units · `RangeError`, message `text must be a Ukrainian duration, cannot read "<part>" in "<text>"` · `parseDuration(text): number` only, no non-throwing variant · totals above `Number.MAX_SAFE_INTEGER` throw · forms imported from `src/duration.ts` (exported there, not from the index) · one stage, no split, L2. See `docs/stages/05-parse-duration/plan.md`.
 
 Depends on: 03-days (`formatDuration` with days, its forms)
 

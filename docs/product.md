@@ -41,7 +41,7 @@ Not needed as visuals, because there is no UI. Public API instead:
 
 - `pluralUk(n, forms)`, `formatCount(n, forms)`, `formatDuration(seconds, { largest })` — done in stages 01–03.
 - `formatRelative(seconds)` — stage 04. Negative is past ("5 хвилин тому"), positive is future ("через 5 хвилин").
-- `parseDuration(text)` — stage 05, the inverse of `formatDuration`.
+- `parseDuration(text)` — stage 05, the inverse of `formatDuration(seconds, { largest: 4 })`; whole seconds, nominative unit words, strict order from largest to smallest.
 - `formatMoney(...)` — stage 06, hryvnias and kopecks.
 - Every function is exported from `src/index.ts`; invalid input throws `RangeError` with a message that names the argument.
 
